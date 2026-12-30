@@ -2,6 +2,10 @@
 
 An ESP32 prototype that recognizes seven commands plus background noise and actuates a four-servo quadruped without a network connection. The build uses an existing open-source mechanical base; the project contribution is electronics integration, keyword-spotting deployment, firmware and bench validation.
 
+## Project video
+
+[Watch the full project video on my portfolio](https://aamilali.framer.website/projects/dogbot#project-video) · [MP4](https://framerusercontent.com/assets/jZlyDGzQfieCrqkbuQBNrsnN7IU.mp4) · [Original LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7541870700576346114)
+
 ## How it works
 
 An I²S microphone feeds an acquisition task on ESP32 Core 0. The inference task on Core 1 copies the shared audio window under a mutex, runs the Edge Impulse classifier, suppresses the noise class, and gates motion by confidence and cooldown. The integrated sketch runs an eight-state motion controller with 15 ms interpolation, calibrated joint ranges, a short-range ultrasonic reflex, and a microphone-dropout response.
